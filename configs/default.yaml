@@ -1,0 +1,84 @@
+# ============================================================
+# A-Share Rank Research — Default Configuration
+# ============================================================
+
+# --- Mode ---
+mode: smoke  # smoke | full — full requires explicit user request
+
+# --- Date Range ---
+start_date: "2023-01-01"
+end_date: "2024-12-31"
+
+# --- Data Source ---
+data_source:
+  provider: tushare
+  fallback_to_mock: true  # if no TUSHARE_TOKEN, use mock/synthetic
+  tushare_rate_limit_per_minute: 200
+
+# --- Data Paths ---
+data_paths:
+  raw_tushare: data/raw/tushare
+  raw_mock: data/raw/mock
+  labels: data/labels
+  snapshots: data/snapshots
+
+# --- Universe Filters (Batch 1B) ---
+universe:
+  exchanges: ["SSE", "SZSE"]  # exclude BSE by default
+  exclude_bse: true
+  min_listing_days: 120  # trading days
+  enable_st_filter: true
+  st_filter_requires_history: true
+  if_missing_st_history: warn_and_disable  # warn_and_disable | fail | ignore
+
+# --- Labels ---
+labels:
+  entry_offset: 1   # T+1 (trading days)
+  exit_offset: 5    # T+5 (trading days)
+  num_quantiles: 5
+  min_samples_per_day: 5  # skip day if fewer valid samples
+
+# --- Time Split (Batch 2) ---
+time_split:
+  train_end: "2020-12-31"
+  valid_start: "2021-01-01"
+  valid_end: "2022-12-31"
+  test_start: "2023-01-01"
+
+# --- Model Params (Batch 3) ---
+model:
+  name: lgbm_ranker
+  random_seed: 42
+
+# --- Transaction Costs (Batch 4, research assumption) ---
+transaction_costs:
+  commission_rate: 0.0003
+  stamp_tax_rate: 0.001  # sell side only
+  slippage_bps: 5
+
+# --- Backtest (Batch 4) ---
+backtest:
+  top_k: 10
+  rebalance_frequency: daily
+  holding_period: 5
+  enforce_price_limit: false
+  skip_untradable_buy: true
+  use_next_candidate: false
+  max_sell_delay_days: 3
+
+# --- Mock Data ---
+mock:
+  num_stocks: 20
+  random_seed: 42
+  include_delisted: true
+  include_late_listed: true
+  include_adj_factor_change: true
+  include_missing_entry_open: true
+  include_missing_exit_close: true
+  include_missing_daily_basic: true
+
+# --- Execution Assumptions ---
+execution:
+  entry_price: open   # T+1 open
+  exit_price: close   # T+5 close
+  use_adj_factor: true

@@ -1,0 +1,31 @@
+# ============================================================
+# A-Share Rank Research — Features Configuration
+# ============================================================
+
+features:
+  # Price momentum
+  momentum_windows: [1, 3, 5, 10, 20, 60]
+
+  # Reversal
+  reversal_windows: [1, 5]
+
+  # Volatility
+  volatility_windows: [5, 10, 20]
+
+  # Volume z-score window
+  volume_zscore_window: 20
+
+  # MA ratio windows
+  ma_windows: [5, 10, 20, 60]
+
+  # Include valuation from daily_basic
+  include_valuation: true
+
+  # Include industry from stock_basic (⚠️ historical caliber risk)
+  include_industry: false  # off by default due to caliber risk
+
+# Processor settings
+processor:
+  impute_strategy: "none"        # "none" | "train_median" | "cross_sectional_median"
+  scale_strategy: "none"         # "none" | "train_zscore"
+  category_cols: []              # e.g. ["industry"] if include_industry is true

@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+
+# Data (keep structure, ignore large files)
+data/raw/tushare/
+data/interim/
+data/processed/
+data/features/
+*.parquet
+!data/raw/mock/*.parquet
+
+# Artifacts
+artifacts/
+experiments/runs/
+
+# OS
+.DS_Store
+Thumbs.db

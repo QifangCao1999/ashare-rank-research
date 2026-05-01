@@ -1,0 +1,49 @@
+# ============================================================
+# A-Share Rank Research — Real Smoke Mode Overlay
+# ============================================================
+# Uses REAL Tushare data with a small stock sample.
+# Requires TUSHARE_TOKEN environment variable.
+#
+# ⚠️  This is still SMOKE mode — small sample, NOT full market.
+# ⚠️  Results are for research/validation only, NOT investment advice.
+
+mode: smoke
+
+start_date: "2023-01-01"
+end_date: "2024-06-30"
+
+# --- Data Source ---
+data_source:
+  provider: tushare
+  fallback_to_mock: false              # MUST NOT fallback silently
+  allow_synthetic_fallback: false      # Enforce real data
+  tushare_rate_limit_per_minute: 200
+
+# --- Real Smoke Parameters ---
+real_smoke:
+  num_stocks: 30                       # Small sample for validation
+  random_seed: 42
+
+# --- Labels ---
+labels:
+  entry_offset: 1
+  exit_offset: 5
+  num_quantiles: 5
+  min_samples_per_day: 5
+
+# --- Universe ---
+universe:
+  exchanges: ["SSE", "SZSE"]
+  exclude_bse: true
+  min_listing_days: 120
+  enable_st_filter: true
+  st_filter_requires_history: true
+  if_missing_st_history: warn_and_disable  # No reliable ST source yet
+
+# --- Time Split ---
+# Real data spans 2023-01 to 2024-06, so use proportional split
+time_split:
+  train_end: "2023-12-31"
+  valid_start: "2024-01-01"
+  valid_end: "2024-03-31"
+  test_start: "2024-04-01"

@@ -1,0 +1,39 @@
+{
+  "generated_at": "2026-04-30T19:12:55.618080",
+  "data_source": "synthetic",
+  "mode": "smoke",
+  "start_date": "20240101",
+  "end_date": "20240630",
+  "stock_count": 25,
+  "trading_day_count": 205,
+  "is_synthetic": true,
+  "data_quality_warnings": [
+    "This is synthetic data — not suitable for real trading or investment advice."
+  ],
+  "files": {
+    "trade_cal": {
+      "path": "/home/alexcao/.openclaw/workspace/a_share_hot_ranker/ashare_rank_research/data/raw/mock/trade_cal.parquet",
+      "row_count": 302
+    },
+    "stock_basic": {
+      "path": "/home/alexcao/.openclaw/workspace/a_share_hot_ranker/ashare_rank_research/data/raw/mock/stock_basic.parquet",
+      "row_count": 25
+    },
+    "daily": {
+      "path": "/home/alexcao/.openclaw/workspace/a_share_hot_ranker/ashare_rank_research/data/raw/mock/daily.parquet",
+      "row_count": 4340
+    },
+    "adj_factor": {
+      "path": "/home/alexcao/.openclaw/workspace/a_share_hot_ranker/ashare_rank_research/data/raw/mock/adj_factor.parquet",
+      "row_count": 4343
+    },
+    "daily_basic": {
+      "path": "/home/alexcao/.openclaw/workspace/a_share_hot_ranker/ashare_rank_research/data/raw/mock/daily_basic.parquet",
+      "row_count": 4337
+    },
+    "risk_flags": {
+      "path": "/home/alexcao/.openclaw/workspace/a_share_hot_ranker/ashare_rank_research/data/raw/mock/risk_flags.parquet",
+      "row_count": 1
+    }
+  }
+}

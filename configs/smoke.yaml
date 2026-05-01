@@ -1,0 +1,25 @@
+# ============================================================
+# A-Share Rank Research — Smoke Mode Overlay
+# ============================================================
+# Inherits from default.yaml, overrides for quick smoke test.
+
+mode: smoke
+
+start_date: "2024-01-01"
+end_date: "2024-06-30"
+
+# --- Data Source ---
+data_source:
+  provider: mock
+  fallback_to_mock: true
+  allow_synthetic_fallback: true
+
+mock:
+  num_stocks: 20
+  random_seed: 42
+
+labels:
+  entry_offset: 1
+  exit_offset: 5
+  num_quantiles: 5
+  min_samples_per_day: 3
